@@ -1,0 +1,44 @@
+{
+    "configurations": [
+    //     {
+    //         "cwd": "${workspaceRoot}",
+    //         "executable": "${workspaceFolder}/build/Debug/bldc_motor.elf",
+    //         "name": "Debug with OpenOCD",
+    //         "request": "launch",
+    //         "type": "cortex-debug",
+    //         "servertype": "openocd",
+    //         "configFiles": [
+    //             "interface/cmsis-dap.cfg",
+    //            "target/stm32f4x.cfg"
+    //         ],
+    //         "searchDir": [],
+    //         "runToEntryPoint": "main",
+    //         "showDevDebugOutput": "none",
+    //         "svdFile": "${workspaceFolder}/STM32F407.svd",
+    //     },
+        
+    {
+        "type": "probe-rs-debug",
+        "request": "launch",
+        "name": "probe-rs Test",
+        "cwd": "${workspaceRoot}",
+        "connectUnderReset": false,
+        "chip": "CW32L012x8",
+        "flashingConfig": {
+            "flashingEnabled": true,
+            "verifyBeforeFlashing": true,
+            "verifyAfterFlashing": true,
+            "haltAfterReset": true
+        },
+        "coreConfigs": [
+            {
+                "coreIndex": 0,
+                "programBinary": "${workspaceFolder}/build/Debug/bldc_motor.elf",
+                "svdFile": "${workspaceFolder}/cw32l012.svd"
+            }
+        ]
+    }
+
+    ]
+
+}
