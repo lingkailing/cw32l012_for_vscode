@@ -1,0 +1,6 @@
+C:/Users/94203/Desktop/d/cw32l012_for_vscode/build/Debug/CMakeFiles/bldc_motor.dir
+C:/Users/94203/Desktop/d/cw32l012_for_vscode/build/Debug/CMakeFiles/edit_cache.dir
+C:/Users/94203/Desktop/d/cw32l012_for_vscode/build/Debug/CMakeFiles/rebuild_cache.dir
+C:/Users/94203/Desktop/d/cw32l012_for_vscode/build/Debug/Libraries/CMakeFiles/Libraries.dir
+C:/Users/94203/Desktop/d/cw32l012_for_vscode/build/Debug/Libraries/CMakeFiles/edit_cache.dir
+C:/Users/94203/Desktop/d/cw32l012_for_vscode/build/Debug/Libraries/CMakeFiles/rebuild_cache.dir

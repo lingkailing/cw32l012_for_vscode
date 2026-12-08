@@ -23,14 +23,14 @@
 #define BSP_LED2_TOG()                            PC13_TOG()
 
 
-#define BSP_UART1_RX_PIN                          GPIO_PIN_14
-#define BSP_UART1_RX_PORT                         CW_GPIOC
+#define BSP_UART1_RX_PIN                          GPIO_PIN_11
+#define BSP_UART1_RX_PORT                         CW_GPIOB
 
-#define BSP_UART1_TX_PIN                          GPIO_PIN_15
-#define BSP_UART1_TX_PORT                         CW_GPIOC
+#define BSP_UART1_TX_PIN                          GPIO_PIN_12
+#define BSP_UART1_TX_PORT                         CW_GPIOB
 
-#define BSP_UART1_RX_PERIPH_CLK_ENABLE()            __SYSCTRL_GPIOC_CLK_ENABLE()
-#define BSP_UART1_TX_PERIPH_CLK_ENABLE()            __SYSCTRL_GPIOC_CLK_ENABLE()
+#define BSP_UART1_RX_PERIPH_CLK_ENABLE()            __SYSCTRL_GPIOB_CLK_ENABLE()
+#define BSP_UART1_TX_PERIPH_CLK_ENABLE()            __SYSCTRL_GPIOB_CLK_ENABLE()
 // static void SYSCTRL_Configuration(void)
 // {
 //     SYSCTRL_HSI_Enable(SYSCTRL_HSIOSC_DIV12);    // 配置系统时钟为8MHz
@@ -119,6 +119,9 @@ void uart_init(uint32_t baudrate)
     GPIO_SetAlternateFunction(BSP_UART1_RX_PORT, BSP_UART1_RX_PIN, 1);
     GPIO_SetAlternateFunction(BSP_UART1_TX_PORT, BSP_UART1_TX_PIN, 1);
 
+    // PB11_AFx_UART1RXD();
+    // PB12_AFx_UART1TXD();
+
     uart_init_structure.UART_BaudRate = baudrate;
     uart_init_structure.UART_Mode = UART_Mode_Tx | UART_Mode_Rx;
     uart_init_structure.UART_Over = UART_Over_16;
@@ -131,7 +134,7 @@ void uart_init(uint32_t baudrate)
 
     UART_Init(CW_UART1, &uart_init_structure);
 
-    NVIC_SetPriority(UART1_IRQn, 3);
+    NVIC_SetPriority(UART1_IRQn, 4);
     __NVIC_EnableIRQ(UART1_IRQn);
     UART_ITConfig(CW_UART1, UART_IT_RC, ENABLE);
 }
