@@ -1,0 +1,36 @@
+# .clangd
+CompileFlags:
+  Compiler: arm-none-eabi-gcc
+  BuiltinHeaders: QueryDriver
+  # 如果 compile_commands.json 不在 build，指定目录
+  CompilationDatabase: build/Debug
+  Add:
+    - -std=c99
+    - -Wall
+  #  - -Wextra
+  # 去掉不需要的参数
+  Remove: []
+
+Index:
+  Background: Build
+  StandardLibrary: true
+
+Diagnostics:
+  # ClangTidy:
+    Add:
+      - bugprone-*
+    #  - readability-*
+    # Remove:
+    #  - readability-identifier-naming
+    #  - readability-magic-numbers
+    UnusedIncludes: None
+    MissingIncludes: None
+
+Completion:
+  ArgumentLists: FullPlaceholders
+  HeaderInsertion: IWYU
+
+InlayHints:
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true

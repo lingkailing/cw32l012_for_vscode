@@ -1,0 +1,40 @@
+{
+  // 每项需要 name 和 command；args、cwd、env 为可选项。
+  "configurations": [
+    {
+      "name": "configure",
+      "command": "cmake -S . -B build",
+      "args": [],
+      "cwd": ".",
+      "env": {}
+    },
+    {
+      "name": "build",
+      "command": "cmake --build build",
+      "args": [],
+      "cwd": ".",
+      "env": {}
+    },
+    {
+      "name": "Debug",
+      "command": "cmake --preset Debug && cmake --build --preset Debug",
+      "args": [],
+      "cwd": ".",
+      "env": {}
+    },
+    {
+      "name": "Flash",
+      "command": "cmake --build --preset Debug --target flash",
+      "args":[],
+      "cwd": ".",
+      "env": {}
+    },
+    {
+      "name": "Reset",
+      "command": "cmake --build --preset Debug --target reset",
+      "args":[],
+      "cwd":".",
+      "env":{}
+    }
+  ]
+}

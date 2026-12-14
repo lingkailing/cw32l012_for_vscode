@@ -38,3 +38,12 @@ target_link_libraries(${PROJECT_NAME}
     Libraries
 )
 
+# ------------------------------------------------------------
+# probe-rs
+# ------------------------------------------------------------
+
+include(cmake/probe-rs.cmake)
+
+add_probe_rs_targets(
+    TARGET ${PROJECT_NAME}
+)
